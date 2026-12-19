@@ -485,7 +485,7 @@ export default function App() {
 
             </div>
 
-            <div className="grid grid-cols-2 gap-0.5 bg-[#111111] lg:col-span-6">
+            <div className="grid grid-cols-2 gap-[1.5px] bg-[#c6a15b] p-[1.5px] lg:col-span-6">
               {comboSpotlightProducts.map((item) => (
                 <button
                   key={item.id}
@@ -501,7 +501,7 @@ export default function App() {
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                     />
                   </div>
-                  <div className="flex flex-col gap-0.5 border-t border-[#e5e5e5] bg-white px-2.5 py-2 sm:px-3.5 sm:py-2.5">
+                  <div className="flex flex-col gap-0.5 border-t border-[#e2cfa4] bg-white px-2.5 py-2 sm:px-3.5 sm:py-2.5">
                     <span className="truncate text-[12px] font-medium text-[#111111] sm:text-[13px]">
                       {item.name}
                     </span>
