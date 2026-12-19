@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+@theme {
+  /* Nike Design System Color Tokens (from getdesign.md) */
+  --color-primary: #111111;
+  --color-on-primary: #ffffff;
+  --color-canvas: #ffffff;
+  --color-soft-cloud: #f5f5f5;
+  --color-ink: #111111;
+  --color-charcoal: #39393b;
+  --color-ash: #4b4b4d;
+  --color-mute: #707072;
+  --color-stone: #9e9ea0;
+  --color-hairline: #cacacb;
+  --color-hairline-soft: #e5e5e5;
+  --color-sale: #d30005;
+  --color-sale-deep: #780700;
+  --color-success: #007d48;
+  --color-success-bright: #1eaa52;
+  --color-info: #1151ff;
+  --color-info-deep: #0034e3;
+  --color-accent-pink: #ed1aa0;
+  --color-accent-pink-soft: #ffb0dd;
+  --color-accent-purple-soft: #beaffd;
+  --color-accent-purple-pale: #d6d1ff;
+  --color-accent-teal: #0a7281;
+  --color-accent-pink-deep: #4c012d;
+
+  /* Duda Calçados Brand Signature Accent — Restrained Champagne Gold (~5% surface max) */
+  --color-gold: #b89042;
+  --color-gold-soft: #d4b06a;
+  --color-gold-hairline: #dec896;
+
+  /* Typography Families */
+  --font-display: "Bebas Neue", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Radius Scale */
+  --radius-none: 0px;
+  --radius-sm: 18px;
+  --radius-md: 24px;
+  --radius-lg: 30px;
+  --radius-full: 9999px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  /* Editorial Campaign Display Lockup ({typography.display-campaign}) */
+  .type-display-campaign {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+  }
+
+  /* Signature Nike Sticky Inset Hairline (Level 2 Elevation — zero drop shadow) */
+  .elevation-sticky {
+    box-shadow: inset 0 -1px 0 var(--color-hairline-soft);
+  }
+
+  /* Signature Nike Search Pill Focus Ring (2px #111111 border + 12px #f5f5f5 soft halo) */
+  .search-pill-input {
+    background-color: var(--color-soft-cloud);
+    color: var(--color-ink);
+    border-radius: 24px;
+    border: 2px solid transparent;
+    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .search-pill-input:focus-within {
+    background-color: var(--color-canvas);
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 8px var(--color-soft-cloud);
+  }
+
+  /* Nike Primary CTA Pill ({component.button-primary} + tap-collapse pressed state) */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 30px;
+    background-color: var(--color-ink);
+    color: var(--color-on-primary);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.25;
+    white-space: nowrap;
+    cursor: pointer;
+    border: none;
+    transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), opacity 140ms ease;
+  }
+
+  .btn-primary:active {
+    transform: scale(0.94);
+    opacity: 0.72;
+  }
+
+  /* Nike Secondary CTA Pill ({component.button-secondary}) */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 30px;
+    background-color: var(--color-soft-cloud);
+    color: var(--color-ink);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.25;
+    white-space: nowrap;
+    cursor: pointer;
+    border: none;
+    transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), opacity 140ms ease;
+  }
+
+  .btn-secondary:active {
+    transform: scale(0.94);
+    opacity: 0.75;
+  }
+
+  /* Nike On-Image White Pill CTA ({component.button-outline-on-image}) */
+  .btn-on-image {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 30px;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.25;
+    white-space: nowrap;
+    cursor: pointer;
+    border: none;
+    transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), opacity 140ms ease;
+  }
+
+  .btn-on-image:active {
+    transform: scale(0.94);
+    opacity: 0.8;
+  }
+
+  /* Nike Circular Icon Control ({component.button-icon-circular}) */
+  .btn-icon-circular {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: background-color 140ms ease, transform 140ms ease;
+  }
+
+  .btn-icon-circular:active {
+    transform: scale(0.9);
+  }
+
+  /* Nike Concentric Ring Active Swatch Dot ({component.swatch-dot-active}) */
+  .swatch-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    cursor: pointer;
+    padding: 0;
+    border: 1px solid rgba(17, 17, 17, 0.16);
+    transition: box-shadow 120ms ease;
+  }
+
+  .swatch-dot-active {
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #111111;
+    border-color: transparent;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-primary,
+  .btn-secondary,
+  .btn-on-image,
+  .btn-icon-circular {
+    transition: none;
+  }
+}
+
+/* Checkout stepper: sliding arrow + step content transitions */
+.checkout-step-highlight {
+  transition:
+    left 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes step-in-forward {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes step-in-back {
+  from { opacity: 0; transform: translateX(-28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes badge-pop {
+  0% { transform: scale(0.4); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+.animate-step-forward { animation: step-in-forward 380ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-step-back { animation: step-in-back 380ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-badge-pop { animation: badge-pop 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .checkout-step-highlight { transition: none; }
+  .animate-step-forward,
+  .animate-step-back,
+  .animate-badge-pop { animation: none; }
+}
