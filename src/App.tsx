@@ -491,22 +491,24 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => setSelectedProduct({ product: item, colorIndex: 0 })}
-                  className="group relative aspect-square w-full cursor-pointer overflow-hidden bg-[#f5f5f5] text-left lg:aspect-auto lg:h-full"
+                  className="group flex w-full cursor-pointer flex-col overflow-hidden bg-white text-left"
                 >
-                  <img
-                    src={item.colorways[0].image}
-                    alt={item.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
-                  />
-                  <span className="absolute inset-x-2 bottom-2 flex flex-col rounded-[14px] bg-white/95 px-3 py-2 sm:inset-x-3 sm:bottom-3">
+                  <div className="aspect-square w-full overflow-hidden bg-[#f5f5f5]">
+                    <img
+                      src={item.colorways[0].image}
+                      alt={item.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-0.5 border-t border-[#e5e5e5] bg-white px-2.5 py-2 sm:px-3.5 sm:py-2.5">
                     <span className="truncate text-[12px] font-medium text-[#111111] sm:text-[13px]">
                       {item.name}
                     </span>
-                    <span className="text-[12px] font-medium text-[#d30005]">
+                    <span className="text-[11px] font-medium text-[#d30005] sm:text-[12px]">
                       {formatBRL(item.price)} · 2 por R$ 100
                     </span>
-                  </span>
+                  </div>
                 </button>
               ))}
             </div>

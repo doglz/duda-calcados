@@ -37,23 +37,23 @@ export function ProductCard({
           />
         </button>
 
-        {/* Top-left Promo Badge ({component.badge-promo}) — subtle gold border on editorial highlights */}
+        {/* Top-left Promo Badge ({component.badge-promo}) — compact on mobile, never collides with wishlist heart */}
         {product.badge && (
           <span
-            className={`pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-[30px] border bg-white px-3 py-1 text-[12px] font-medium leading-[1.5] text-[#111111] ${
+            className={`pointer-events-none absolute left-2 top-2 inline-flex items-center gap-1 rounded-[30px] border bg-white/95 px-2.5 py-0.5 text-[10px] font-medium leading-[1.4] text-[#111111] sm:left-3 sm:top-3 sm:gap-1.5 sm:px-3 sm:py-1 sm:text-[12px] sm:leading-[1.5] ${
               product.badge === 'Mais Pedido' || product.badge === 'Sucesso no Insta'
                 ? 'border-[#d4b06a]'
                 : 'border-[#cacacb]'
             }`}
           >
             {(product.badge === 'Mais Pedido' || product.badge === 'Sucesso no Insta') && (
-              <span className="h-1.5 w-1.5 rounded-full bg-[#b89042]" />
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#b89042]" />
             )}
-            <span>{product.badge}</span>
+            <span className="whitespace-nowrap">{product.badge}</span>
           </span>
         )}
 
-        {/* Top-right Circular Wishlist Button ({component.button-icon-circular}) */}
+        {/* Bottom-right Circular Wishlist Button ({component.button-icon-circular}) */}
         <button
           type="button"
           onClick={(e) => {
@@ -61,10 +61,10 @@ export function ProductCard({
             onToggleFavorite(product.id);
           }}
           aria-label={isFavorite ? `Remover ${product.name} dos favoritos` : `Favoritar ${product.name}`}
-          className="btn-icon-circular absolute right-2 top-2 bg-white/90 hover:bg-white"
+          className="btn-icon-circular absolute bottom-2 right-2 !h-8 !w-8 bg-white/90 hover:bg-white sm:bottom-2.5 sm:right-2.5 sm:!h-9 sm:!w-9"
         >
           <Heart
-            className="h-[18px] w-[18px]"
+            className="h-4 w-4 sm:h-[18px] sm:w-[18px]"
             strokeWidth={1.8}
             fill={isFavorite ? '#111111' : 'none'}
           />
